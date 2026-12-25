@@ -1,0 +1,6 @@
+dist/
+bin/*.exe
+*.dat
+__pycache__/
+.venv/
+publish_github.py
