@@ -1,4 +1,18 @@
-# Değişiklik Günlüğü (Changelog)
+# Değişiklik Günlüğü / Changelog
+
+### v2.2
+
+**Türkçe:**
+- **İngilizce / Türkçe Dil Desteği:** Pencere sağ üst köşesine anlık **EN / TR** geçiş düğmesi ve sistem tepsisi menüsüne **Dil / Language** alt menüsü eklendi. Seçilen dil kayıt defterinde saklanır.
+- **Kurulum Dilini Otomatik Algılama:** Inno Setup sihirbazında seçilen dil (Türkçe veya İngilizce) uygulama ilk açılışında otomatik olarak uygulanır.
+- **Arayüz Düzeltmesi:** Üst açıklama metninin 2. satırındaki (`"basın."`) liste kutusu tarafından kesilmesi giderildi; yüksek DPI'da metin rahatça görüntülenir.
+- **Çift Dilli GitHub & Web Sitesi:** `README.md` ve GitHub Pages tanıtım sitesi (`docs/index.html`) hem Türkçe hem İngilizce olarak yenilendi.
+
+**English:**
+- **English / Turkish Language Support:** Added an instant **EN / TR** toggle button inside the popup window and a **Dil / Language** submenu in the system tray menu. Language preference is saved in the Windows Registry.
+- **Installer Language Auto-Detection:** The language chosen in the Inno Setup wizard (Turkish or English) is applied automatically on first launch.
+- **UI Fix:** Fixed clipping of the second line of the header description text above the history list box on high-DPI displays.
+- **Bilingual GitHub & Website:** Updated `README.md` and the GitHub Pages site (`docs/index.html`) with full English and Turkish documentation.
 
 ### v2.1
 
