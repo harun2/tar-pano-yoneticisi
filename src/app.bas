@@ -53,23 +53,77 @@ dim shared as HWND          g_hBtnDel   = NULL
 dim shared as HWND          g_hBtnClear = NULL
 dim shared as HWND          g_hBtnSave  = NULL
 dim shared as HWND          g_hBtnHide  = NULL
+dim shared as HWND          g_hBtnLang  = NULL
 
+dim shared as integer       g_lang           = 0     '' 0 = TR, 1 = EN
 dim shared as string        g_hotkey
 dim shared as uinteger      g_taskbarCreated = 0
 dim shared as uinteger      g_showMsg        = 0
 dim shared as uinteger      g_lastSeq        = 0     '' last captured clipboard sequence
 dim shared as integer       g_seqRetry       = 0
 
+#define REG_LANG_SUBKEY "Software\TarPanoYoneticisi"
+#define REG_LANG_VALUE  "Language"
+
+'' ---------------------------------------------------------------------------
+''  localization (TR / EN)
+'' ---------------------------------------------------------------------------
+private function Tr( byref trText as const string, byref enText as const string ) as string
+	if g_lang = 1 then return enText
+	return trText
+end function
+
+private sub LoadLanguage()
+	dim as HKEY hKey = NULL
+	if RegOpenKeyExW( HKEY_CURRENT_USER, U8( REG_LANG_SUBKEY ), 0, KEY_READ, @hKey ) <> 0 then
+		g_lang = 0
+		exit sub
+	end if
+
+	dim as wstring * 32 buf
+	dim as DWORD cbData = sizeof( buf )
+	dim as DWORD dwType = 0
+	if RegQueryValueExW( hKey, U8( REG_LANG_VALUE ), NULL, @dwType, cast( any ptr, @buf ), @cbData ) = 0 then
+		if dwType = REG_SZ then
+			dim as string v = LCase( Trim( W2U8( @buf ) ) )
+			if v = "en" then
+				g_lang = 1
+			else
+				g_lang = 0
+			end if
+		end if
+	end if
+
+	RegCloseKey( hKey )
+end sub
+
+private sub SaveLanguage()
+	dim as HKEY hKey = NULL
+	dim as DWORD disp = 0
+	if RegCreateKeyExW( HKEY_CURRENT_USER, U8( REG_LANG_SUBKEY ), 0, NULL, _
+	                    REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, @hKey, @disp ) <> 0 then
+		exit sub
+	end if
+
+	dim as wstring * 8 wval
+	dim as integer chars = U8ToW( @wval, WSTR_CAP( wval ), Tr( "tr", "en" ) )
+	dim as DWORD cbData = cast( DWORD, ( chars + 1 ) * 2 )
+	RegSetValueExW( hKey, U8( REG_LANG_VALUE ), 0, REG_SZ, cast( const any ptr, @wval ), cbData )
+	RegCloseKey( hKey )
+end sub
+
 '' ---------------------------------------------------------------------------
 ''  UI text (UTF-8 source literals, converted on the fly by U8())
 '' ---------------------------------------------------------------------------
 private function AppTitle() as string
-	return "Tar Pano Yöneticisi"
+	return Tr( "Tar Pano Yöneticisi", "Tar Clipboard Manager" )
 end function
 
 private function HeadText() as string
-	return "Kopyaladığınız metinler otomatik olarak burada toplanır. " & _
-	       "Kullanmak için seçip Enter'a basın."
+	return Tr( "Kopyaladığınız metinler otomatik olarak burada toplanır. " & _
+	           "Kullanmak için seçip Enter'a basın.", _
+	           "Copied texts are collected here automatically. " & _
+	           "Select an item and press Enter to use it." )
 end function
 
 '' ---------------------------------------------------------------------------
@@ -155,16 +209,38 @@ end sub
 '' ---------------------------------------------------------------------------
 private sub UpdateStatus()
 	dim as string hk = g_hotkey
-	if len( hk ) = 0 then hk = "(kısayol yok)"
+	if len( hk ) = 0 then hk = Tr( "(kısayol yok)", "(no hotkey)" )
 
-	dim as string title = AppTitle() & "  -  " & hk & "  -  " & HistCount() & " kayıt"
+	dim as string title = AppTitle() & "  -  " & hk & "  -  " & HistCount() & Tr( " kayıt", " items" )
 	SetWindowTextW( g_hWnd, U8( title ) )
 
-	dim as string st = "Kısayol: " & hk & _
-	                   "   |   Enter = kopyala   |   Esc = gizle"
+	dim as string st = Tr( "Kısayol: ", "Hotkey: " ) & hk & _
+	                   Tr( "   |   Enter = kopyala   |   Esc = gizle", _
+	                       "   |   Enter = copy   |   Esc = hide" )
 	SetWindowTextW( g_hStatus, U8( st ) )
 
 	TraySetTip( g_hWnd, title )
+end sub
+
+private sub ApplyLanguageToUi()
+	if g_hHead <> NULL then SetWindowTextW( g_hHead, U8( HeadText() ) )
+	if g_hBtnCopy <> NULL then SetWindowTextW( g_hBtnCopy, U8( Tr( "Kopyala", "Copy" ) ) )
+	if g_hBtnDel <> NULL then SetWindowTextW( g_hBtnDel, U8( Tr( "Sil", "Delete" ) ) )
+	if g_hBtnSave <> NULL then SetWindowTextW( g_hBtnSave, U8( Tr( "Kaydet...", "Save..." ) ) )
+	if g_hBtnClear <> NULL then SetWindowTextW( g_hBtnClear, U8( Tr( "Temizle", "Clear" ) ) )
+	if g_hBtnHide <> NULL then SetWindowTextW( g_hBtnHide, U8( Tr( "Gizle", "Hide" ) ) )
+	if g_hBtnLang <> NULL then SetWindowTextW( g_hBtnLang, U8( Tr( "EN", "TR" ) ) )
+	UpdateStatus()
+end sub
+
+private sub SetLanguage( byval newLang as integer )
+	if newLang = 1 then
+		g_lang = 1
+	else
+		g_lang = 0
+	end if
+	SaveLanguage()
+	ApplyLanguageToUi()
 end sub
 
 '' ---------------------------------------------------------------------------
@@ -257,9 +333,11 @@ private sub CopySelected()
 
 	if ClipSetText( t ) = FALSE then
 		MessageBoxW( g_hWnd, _
-		             U8( "Metin panoya yazılamadı." & chr( 13 ) & chr( 10 ) & _
-		                 "Başka bir uygulama panoyu kilitliyor olabilir; tekrar deneyin." ), _
-		             U8( "Pano hatası" ), MB_OK or MB_ICONWARNING )
+		             U8( Tr( "Metin panoya yazılamadı." & chr( 13 ) & chr( 10 ) & _
+		                     "Başka bir uygulama panoyu kilitliyor olabilir; tekrar deneyin.", _
+		                     "Could not write text to the clipboard." & chr( 13 ) & chr( 10 ) & _
+		                     "Another app may be locking the clipboard; please try again." ) ), _
+		             U8( Tr( "Pano hatası", "Clipboard error" ) ), MB_OK or MB_ICONWARNING )
 		exit sub
 	end if
 
@@ -287,8 +365,8 @@ end sub
 private sub ClearAll()
 	if HistCount() = 0 then exit sub
 
-	if MessageBoxW( g_hWnd, U8( "Tüm pano geçmişi silinsin mi?" ), _
-	                U8( "Onay" ), MB_YESNO or MB_ICONQUESTION or MB_DEFBUTTON2 ) <> IDYES then
+	if MessageBoxW( g_hWnd, U8( Tr( "Tüm pano geçmişi silinsin mi?", "Clear all clipboard history?" ) ), _
+	                U8( Tr( "Onay", "Confirm" ) ), MB_YESNO or MB_ICONQUESTION or MB_DEFBUTTON2 ) <> IDYES then
 		exit sub
 	end if
 
@@ -316,8 +394,10 @@ private sub SaveSelected()
 	clear( ofn, 0, len( ofn ) )
 	ofn.lStructSize = len( ofn )
 	ofn.hwndOwner   = g_hWnd
-	ofn.lpstrFilter = U8( "Metin dosyası (*.txt)" & chr( 0 ) & "*.txt" & chr( 0 ) & _
-	                      "Tüm dosyalar (*.*)" & chr( 0 ) & "*.*" & chr( 0 ) & chr( 0 ) )
+	ofn.lpstrFilter = U8( Tr( "Metin dosyası (*.txt)" & chr( 0 ) & "*.txt" & chr( 0 ) & _
+	                          "Tüm dosyalar (*.*)" & chr( 0 ) & "*.*" & chr( 0 ) & chr( 0 ), _
+	                          "Text file (*.txt)" & chr( 0 ) & "*.txt" & chr( 0 ) & _
+	                          "All files (*.*)" & chr( 0 ) & "*.*" & chr( 0 ) & chr( 0 ) ) )
 	ofn.lpstrFile   = @wfile
 	ofn.nMaxFile    = WSTR_CAP( wfile )
 	ofn.lpstrDefExt = U8( "txt" )
@@ -328,8 +408,8 @@ private sub SaveSelected()
 	dim as string filePath = W2U8( @wfile )
 	dim as integer f = FreeFile
 	if Open( filePath For Output As #f ) <> 0 then
-		MessageBoxW( g_hWnd, U8( "Dosya yazılamadı:" & chr( 13 ) & chr( 10 ) & filePath ), _
-		             U8( "Hata" ), MB_OK or MB_ICONERROR )
+		MessageBoxW( g_hWnd, U8( Tr( "Dosya yazılamadı:", "Could not write file:" ) & chr( 13 ) & chr( 10 ) & filePath ), _
+		             U8( Tr( "Hata", "Error" ) ), MB_OK or MB_ICONERROR )
 		exit sub
 	end if
 	Print #f, t
@@ -376,10 +456,22 @@ private sub ShowTrayMenu( byval hWnd as HWND )
 	dim as HMENU m = CreatePopupMenu()
 	if m = NULL then exit sub
 
-	AppendMenuW( m, MF_STRING,    IDM_SHOW,  U8( "Pano geçmişini aç" ) )
+	dim as HMENU mLang = CreatePopupMenu()
+	if mLang <> NULL then
+		dim as UINT fTr = MF_STRING or iif( g_lang = 0, MF_CHECKED, 0 )
+		dim as UINT fEn = MF_STRING or iif( g_lang = 1, MF_CHECKED, 0 )
+		AppendMenuW( mLang, fTr, IDM_LANG_TR, U8( "Türkçe" ) )
+		AppendMenuW( mLang, fEn, IDM_LANG_EN, U8( "English" ) )
+	end if
+
+	AppendMenuW( m, MF_STRING,    IDM_SHOW,  U8( Tr( "Pano geçmişini aç", "Open clipboard history" ) ) )
 	AppendMenuW( m, MF_SEPARATOR, 0,         NULL )
-	AppendMenuW( m, MF_STRING,    IDM_CLEAR, U8( "Geçmişi temizle" ) )
-	AppendMenuW( m, MF_STRING,    IDM_EXIT,  U8( "Çıkış" ) )
+	if mLang <> NULL then
+		AppendMenuW( m, MF_POPUP, cast( UINT_PTR, mLang ), U8( "Dil / Language" ) )
+		AppendMenuW( m, MF_SEPARATOR, 0, NULL )
+	end if
+	AppendMenuW( m, MF_STRING,    IDM_CLEAR, U8( Tr( "Geçmişi temizle", "Clear history" ) ) )
+	AppendMenuW( m, MF_STRING,    IDM_EXIT,  U8( Tr( "Çıkış", "Exit" ) ) )
 
 	dim as POINT pt
 	GetCursorPos( @pt )
@@ -418,13 +510,18 @@ private function WndProc( byval hWnd as HWND, byval uMsg as UINT, _
 	case WM_CREATE
 		g_hHead = CreateWindowExW( 0, U8( "STATIC" ), U8( HeadText() ), _
 		                           WS_CHILD or WS_VISIBLE or SS_LEFT, _
-		                           12, 10, UI_W - 24, 32, hWnd, _
+		                           12, 8, UI_W - 88, 42, hWnd, _
 		                           cast( HMENU, IDC_HEAD ), g_hInst, NULL )
+
+		g_hBtnLang = CreateWindowExW( 0, U8( "BUTTON" ), U8( Tr( "EN", "TR" ) ), _
+		                              WS_CHILD or WS_VISIBLE or WS_TABSTOP or BS_PUSHBUTTON, _
+		                              UI_W - 68, 10, 56, 26, hWnd, _
+		                              cast( HMENU, IDC_BTN_LANG ), g_hInst, NULL )
 
 		g_hList = CreateWindowExW( WS_EX_CLIENTEDGE, U8( "LISTBOX" ), NULL, _
 		                           WS_CHILD or WS_VISIBLE or WS_VSCROLL or _
 		                           WS_TABSTOP or LBS_NOTIFY or LBS_NOINTEGRALHEIGHT, _
-		                           12, 48, UI_W - 24, UI_H - 148, hWnd, _
+		                           12, 54, UI_W - 24, UI_H - 154, hWnd, _
 		                           cast( HMENU, IDC_LIST ), g_hInst, NULL )
 
 		g_hBtnCopy  = CreateWindowExW( 0, U8( "BUTTON" ), U8( "Kopyala" ), _
@@ -454,6 +551,7 @@ private function WndProc( byval hWnd as HWND, byval uMsg as UINT, _
 		                             cast( HMENU, IDC_STATUS ), g_hInst, NULL )
 
 		ApplyUiFont( hWnd )
+		ApplyLanguageToUi()
 		return 0
 
 	case WM_COMMAND
@@ -479,6 +577,12 @@ private function WndProc( byval hWnd as HWND, byval uMsg as UINT, _
 			ClearAll()
 		case IDC_BTN_HIDE
 			HidePopup()
+		case IDC_BTN_LANG
+			SetLanguage( iif( g_lang = 0, 1, 0 ) )
+		case IDM_LANG_TR
+			SetLanguage( 0 )
+		case IDM_LANG_EN
+			SetLanguage( 1 )
 		case IDM_SHOW
 			ShowPopup()
 		case IDM_EXIT
@@ -552,6 +656,7 @@ end function
 function AppInit( byval hInstance as HINSTANCE ) as boolean
 	AppInit = FALSE
 	g_hInst = hInstance
+	LoadLanguage()
 
 	U8ToW( @g_className, WSTR_CAP( g_className ), APP_WINDOW_CLASS )
 
@@ -596,8 +701,8 @@ function AppInit( byval hInstance as HINSTANCE ) as boolean
 
 	g_hIcon = wc.hIcon
 	if TrayAdd( g_hWnd, g_hIcon, AppTitle(), WM_TRAYNOTIFY ) = FALSE then
-		MessageBoxW( NULL, U8( "Sistem tepsisi simgesi eklenemedi." ), _
-		             U8( "Uyarı" ), MB_OK or MB_ICONWARNING )
+		MessageBoxW( NULL, U8( Tr( "Sistem tepsisi simgesi eklenemedi.", "Could not add system tray icon." ) ), _
+		             U8( Tr( "Uyarı", "Warning" ) ), MB_OK or MB_ICONWARNING )
 	end if
 
 	AddClipboardFormatListener( g_hWnd )
@@ -611,10 +716,13 @@ function AppInit( byval hInstance as HINSTANCE ) as boolean
 	else
 		g_hotkey = ""
 		MessageBoxW( NULL, _
-		             U8( "Global kısayol kaydedilemedi." & chr( 13 ) & chr( 10 ) & _
-		                 "Win+V ve Ctrl+Alt+V başka bir uygulama tarafından kullanılıyor." & chr( 13 ) & chr( 10 ) & _
-		                 "Program yine de tepsi simgesinden kullanılabilir." ), _
-		             U8( "Uyarı" ), MB_OK or MB_ICONWARNING )
+		             U8( Tr( "Global kısayol kaydedilemedi." & chr( 13 ) & chr( 10 ) & _
+		                     "Win+V ve Ctrl+Alt+V başka bir uygulama tarafından kullanılıyor." & chr( 13 ) & chr( 10 ) & _
+		                     "Program yine de tepsi simgesinden kullanılabilir.", _
+		                     "Could not register global hotkey." & chr( 13 ) & chr( 10 ) & _
+		                     "Win+V and Ctrl+Alt+V are already in use by another app." & chr( 13 ) & chr( 10 ) & _
+		                     "You can still open the app from the tray icon." ) ), _
+		             U8( Tr( "Uyarı", "Warning" ) ), MB_OK or MB_ICONWARNING )
 	end if
 
 	HistInit()
