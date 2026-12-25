@@ -95,6 +95,18 @@
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-1px); }
     .meta-note { margin-top: 18px; font-size: 0.88rem; color: var(--muted); }
 
+    .screenshot-section { margin-bottom: 52px; }
+    .shot-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      text-align: center;
+    }
+    .shot-card a { display: inline-block; max-width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .shot-card img { width: 100%; max-width: 780px; height: auto; display: block; transition: transform 0.2s ease; }
+    .shot-card a:hover img { transform: scale(1.01); }
+    .shot-caption { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+
     .section-title {
       font-size: 1.55rem; font-weight: 700; margin-bottom: 22px; letter-spacing: -0.015em;
     }
@@ -192,6 +204,15 @@
         </a>
       </div>
       <div class="meta-note">Windows 10 / 11 · Kurulum Sihirbazı (Türkçe / İngilizce) · Ücretsiz &amp; Açık Kaynak (MIT)</div>
+    </section>
+
+    <section class="screenshot-section" id="ekran-goruntusu">
+      <div class="shot-card">
+        <a href="screenshot-main.png" target="_blank" rel="noopener">
+          <img src="screenshot-main.png" alt="Tar Pano Yöneticisi ana penceresi" loading="lazy" />
+        </a>
+        <div class="shot-caption">Tar Pano Yöneticisi — İmlecin yanında açılan hızlı pano geçmişi penceresi</div>
+      </div>
     </section>
 
     <h2 class="section-title" id="ozellikler">Öne Çıkan Özellikler</h2>
