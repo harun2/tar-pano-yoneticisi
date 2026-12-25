@@ -1,0 +1,48 @@
+/*
+ *  app.rc -- application resources.
+ *
+ *  ASCII only: every user visible string lives in the FreeBASIC sources as
+ *  UTF-8 and is converted with U8() at run time.
+ *
+ *  Binary resource paths are resolved against the WORKING DIRECTORY (GoRC
+ *  behaviour), so build.bat sets it to the project root.
+ *  This file must be stored with CRLF line endings.
+ */
+
+#include "res/resource.h"
+
+IDI_APP ICON "res/app.ico"
+
+#define CREATEPROCESS_MANIFEST_RESOURCE_ID 1
+#define RT_MANIFEST                        24
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "res/app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     2,1,0,0
+PRODUCTVERSION  2,1,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x00040004L
+FILETYPE        0x00000001L
+FILESUBTYPE     0x0L
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904B0"
+		BEGIN
+			VALUE "CompanyName",      "Harun Gungor"
+			VALUE "FileDescription",  "Tar Pano Yoneticisi"
+			VALUE "FileVersion",      "2.1.0.0"
+			VALUE "InternalName",     "clipmgr"
+			VALUE "OriginalFilename", "clipmgr.exe"
+			VALUE "ProductName",      "Tar Pano Yoneticisi"
+			VALUE "ProductVersion",   "2.1.0.0"
+			VALUE "LegalCopyright",   "Copyright (C) 2026 Harun Gungor"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x0409, 1200
+	END
+END
