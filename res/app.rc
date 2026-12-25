@@ -19,8 +19,8 @@ IDI_APP ICON "res/app.ico"
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "res/app.manifest"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     2,1,0,0
-PRODUCTVERSION  2,1,0,0
+FILEVERSION     2,2,0,0
+PRODUCTVERSION  2,2,0,0
 FILEFLAGSMASK   0x3fL
 FILEFLAGS       0x0L
 FILEOS          0x00040004L
@@ -32,12 +32,12 @@ BEGIN
 		BLOCK "040904B0"
 		BEGIN
 			VALUE "CompanyName",      "Harun Gungor"
-			VALUE "FileDescription",  "Tar Pano Yoneticisi"
-			VALUE "FileVersion",      "2.1.0.0"
+			VALUE "FileDescription",  "Tar Pano Yoneticisi / Tar Clipboard Manager"
+			VALUE "FileVersion",      "2.2.0.0"
 			VALUE "InternalName",     "clipmgr"
 			VALUE "OriginalFilename", "clipmgr.exe"
 			VALUE "ProductName",      "Tar Pano Yoneticisi"
-			VALUE "ProductVersion",   "2.1.0.0"
+			VALUE "ProductVersion",   "2.2.0.0"
 			VALUE "LegalCopyright",   "Copyright (C) 2026 Harun Gungor"
 		END
 	END
