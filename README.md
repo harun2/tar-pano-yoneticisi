@@ -22,6 +22,14 @@
 
 ---
 
+## Ekran Görüntüsü
+
+<p align="center">
+  <img src="docs/screenshot-main.png" alt="Tar Pano Yöneticisi Ana Pencere" width="640" />
+</p>
+
+---
+
 ## Özellikler
 
 | Özellik | Açıklama |
