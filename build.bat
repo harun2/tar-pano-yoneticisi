@@ -46,7 +46,7 @@ echo [build] target   : %OUT%\clipmgr.exe
     "%SRC%\tray.bas" ^
     "%SRC%\fbwin32.bas" ^
     "%RES%\app.rc" ^
-    -l comctl32 -l comdlg32 -l shell32 ^
+    -l comctl32 -l comdlg32 -l shell32 -l advapi32 ^
     -x "%OUT%\clipmgr.exe"
 
 if errorlevel 1 (
