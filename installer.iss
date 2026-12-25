@@ -1,13 +1,13 @@
 ﻿; Tar Pano Yöneticisi - Inno Setup 7 Kurulum Betiği
 #define AppName "Tar Pano Yöneticisi"
 #define AppExeName "clipmgr.exe"
-#define AppVersion "2.1"
+#define AppVersion "2.2"
 
 [Setup]
 AppId={{D7C4E912-8A3B-4F56-B2E1-6C9F3A84D521}
 AppName={#AppName}
 AppVersion={#AppVersion}
-VersionInfoVersion=2.1.0.0
+VersionInfoVersion=2.2.0.0
 AppPublisher=Harun Güngör
 AppPublisherURL=https://harun2.github.io/tar-pano-yoneticisi/
 AppSupportURL=https://github.com/harun2/tar-pano-yoneticisi/issues
@@ -53,12 +53,21 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Registry]
+Root: HKCU; Subkey: "Software\TarPanoYoneticisi"; ValueType: string; ValueName: "Language"; ValueData: "{code:GetAppLangCode}"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "TarPanoYoneticisi"; ValueData: """{app}\{#AppExeName}"""; Flags: uninsdeletevalue; Tasks: autostart
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+function GetAppLangCode(Param: String): String;
+begin
+  if Lowercase(ActiveLanguage) = 'english' then
+    Result := 'en'
+  else
+    Result := 'tr';
+end;
+
 procedure CloseRunningApp;
 var
   ResultCode: Integer;
