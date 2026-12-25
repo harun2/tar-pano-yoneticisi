@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tar Pano Yöneticisi v2.1 — Windows 10/11 İçin Hızlı ve Kalıcı Pano Yöneticisi</title>
+  <meta name="description" content="Tar Pano Yöneticisi: Windows 10 ve 11 için FreeBASIC + saf Win32 API ile yazılmış, hafif, hızlı, tam Türkçe Unicode destekli ve kalıcı sistem tepsisi pano yöneticisi." />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(24, 30, 48, 0.72);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #06b6d4;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(59, 130, 246, 0.25), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(6, 182, 212, 0.20), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 52px; flex-wrap: wrap; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35); }
+    .brand span { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      padding: 44px 24px 52px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin-bottom: 52px;
+    }
+    .hero-logo {
+      width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 20px; display: block;
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.42);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 660px; margin: 0 auto 30px;
+      color: var(--muted); font-size: 1.08rem;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 26px; border-radius: 12px;
+      font-weight: 600; font-size: 0.98rem; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(59, 130, 246, 0.45); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-1px); }
+    .meta-note { margin-top: 18px; font-size: 0.88rem; color: var(--muted); }
+
+    .section-title {
+      font-size: 1.55rem; font-weight: 700; margin-bottom: 22px; letter-spacing: -0.015em;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; margin-bottom: 52px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(59, 130, 246, 0.45); transform: translateY(-2px); }
+    .card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.28);
+      font-size: 1.2rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #f8fafc; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; margin-bottom: 48px;
+      backdrop-filter: blur(12px);
+    }
+    .shortcuts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-top: 14px;
+    }
+    .shortcut-item {
+      padding: 14px 16px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    kbd {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0; font-family: Consolas, monospace; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .shortcut-item p { font-size: 0.9rem; color: var(--muted); }
+    .tip {
+      margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(6, 182, 212, 0.09); border: 1px solid rgba(6, 182, 212, 0.25);
+      font-size: 0.92rem; color: #cbd5e1;
+    }
+    .changelog-list { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+    .changelog-list li {
+      padding-left: 22px; position: relative; color: #cbd5e1; font-size: 0.95rem;
+    }
+    .changelog-list li::before {
+      content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700;
+    }
+
+    footer {
+      text-align: center; padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Tar Pano Yöneticisi logosu" width="42" height="42" />
+        <span>Tar Pano Yöneticisi</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#kullanim">Kullanım</a>
+        <a href="#surum-notlari">v2.1 Notları</a>
+        <a href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-logo" src="logo.png" alt="Tar Pano Yöneticisi" width="96" height="96" />
+      <div class="badge">✨ Sürüm 2.1 Yayınlandı · Kurulum Sihirbazı</div>
+      <h1>Tar Pano Yöneticisi</h1>
+      <p>
+        Kopyaladığınız metinleri asla kaybetmeyin. Windows 10 ve 11 için FreeBASIC ve saf Win32 API ile
+        geliştirilmiş, ultra hafif, anlık kalıcı ve tam Türkçe sistem tepsisi pano yöneticisi.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.1/TarPanoYoneticisi-Setup-v2.1.exe">
+          ⬇ Setup İndir (v2.1)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">
+          Kaynağı GitHub'da Gör
+        </a>
+      </div>
+      <div class="meta-note">Windows 10 / 11 · Kurulum Sihirbazı (Türkçe / İngilizce) · Ücretsiz &amp; Açık Kaynak (MIT)</div>
+    </section>
+
+    <h2 class="section-title" id="ozellikler">Öne Çıkan Özellikler</h2>
+    <section class="grid">
+      <article class="card">
+        <div class="card-icon">📋</div>
+        <h3>Son 50 Metin &amp; 32 KB</h3>
+        <p>Kopyaladığınız son 50 metni (girdi başına 32 KB'a kadar) düzen içinde saklar, yinelenenleri en üste taşır.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⌨️</div>
+        <h3>Win+V / Ctrl+Alt+V</h3>
+        <p>Küresel kısayol ile imlecin yanında anında açılır. Win+V meşgulse otomatik olarak Ctrl+Alt+V'ye geçer.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>3 Katmanlı Yakalama</h3>
+        <p>Bildirim + 40 ms gecikmeli okuma + sıra numarası denetimi ve 700 ms yoklama ile kopyalama yarışı yaşamaz.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">💾</div>
+        <h3>Anlık Kalıcı Kayıt</h3>
+        <p>Her değişiklik anında diske (CBM1 ikili UTF-8) yazılır; ani kapanma veya kesintide bile veri kaybı olmaz.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🇹🇷</div>
+        <h3>Tam Türkçe / Unicode</h3>
+        <p>Tüm Türkçe karakterler yakalama, saklama ve geri kopyalama sırasında bozulmadan birebir korunur.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Saf Win32 Performansı</h3>
+        <p>~64 KB çekirdek boyutu ve sıfır üçüncü taraf bağımlılık ile sistem kaynaklarını neredeyse hiç kullanmaz.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📄</div>
+        <h3>.txt Dışa Aktarma</h3>
+        <p>Önemli pano girdilerini tek tıkla <strong>Kaydet...</strong> düğmesiyle metin dosyası olarak arşivleyin.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🖥️</div>
+        <h3>DPI &amp; Tek Örnek Uyumu</h3>
+        <p>Per-Monitor V2 DPI desteği, Windows temaları, tek örnek devir teslimi ve Explorer yenileme kurtarması.</p>
+      </article>
+    </section>
+
+    <section class="panel" id="kullanim">
+      <h2 class="section-title" style="margin-bottom: 10px;">Kullanım ve Kısayollar</h2>
+      <p style="color: var(--muted); font-size: 0.96rem;">
+        Kurulum tamamlandıktan sonra Tar Pano Yöneticisi sessizce sistem tepsisine yerleşir ve kopyaladığınız metinleri toplamaya başlar.
+      </p>
+      <div class="shortcuts">
+        <div class="shortcut-item">
+          <kbd>Win + V</kbd> / <kbd>Ctrl + Alt + V</kbd>
+          <p>Pano geçmişi penceresini fare imlecinin yanında açar.</p>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Enter</kbd> / Çift Tık
+          <p>Seçili metni panoya kopyalar ve pencereyi otomatik gizler.</p>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Esc</kbd>
+          <p>Pencereyi gizler; program arka planda izlemeye devam eder.</p>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Tepsi Sağ Tık</kbd>
+          <p>Geçmişi açma, tümünü temizleme ve güvenli çıkış menüsünü gösterir.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <strong>İpucu:</strong> Windows 10/11'de <code>Win+V</code> yerleşik pano geçmişi tarafından kullanılıyorsa program otomatik olarak
+        <code>Ctrl+Alt+V</code> kısayolunu etkinleştirir. <code>Win+V</code> kullanmak için
+        <em>Ayarlar → Sistem → Pano → "Pano geçmişi"</em> seçeneğini kapatabilirsiniz.
+      </div>
+    </section>
+
+    <section class="panel" id="surum-notlari">
+      <h2 class="section-title" style="margin-bottom: 8px;">Sürüm 2.1 Yenilikleri</h2>
+      <ul class="changelog-list">
+        <li>Uygulama <strong>Tar Pano Yöneticisi</strong> olarak yeniden markalandı ve sürüm bilgisi <code>2.1.0.0</code> yapıldı.</li>
+        <li>Türkçe ve İngilizce destekli <strong>Inno Setup kurulum sihirbazı</strong> eklendi.</li>
+        <li>Windows açılışında otomatik başlatma ve isteğe bağlı masaüstü kısayolu seçenekleri eklendi.</li>
+        <li>Her kullanıcı için izole, sıfırdan başlayan <code>%LOCALAPPDATA%\TarPanoYoneticisi\history.dat</code> depolama yapısı.</li>
+        <li>Yeni modern uygulama ve GitHub simgesi eklendi.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 <strong>Harun Güngör</strong> · MIT Lisansı ·
+        <a href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">GitHub Deposu</a> ·
+        <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/tag/v2.1" target="_blank" rel="noopener">Release v2.1</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
