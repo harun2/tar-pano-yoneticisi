@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tar Pano Yöneticisi v2.1 — Windows 10/11 İçin Hızlı ve Kalıcı Pano Yöneticisi</title>
-  <meta name="description" content="Tar Pano Yöneticisi: Windows 10 ve 11 için FreeBASIC + saf Win32 API ile yazılmış, hafif, hızlı, tam Türkçe Unicode destekli ve kalıcı sistem tepsisi pano yöneticisi." />
+  <title>Tar Pano Yöneticisi / Tar Clipboard Manager v2.2</title>
+  <meta name="description" content="Tar Pano Yöneticisi (Tar Clipboard Manager): Lightweight, fast, bilingual (TR/EN), persistent Windows 10/11 system tray clipboard manager built with FreeBASIC + pure Win32 API." />
   <link rel="icon" href="logo.png" type="image/png" />
   <style>
     :root {
@@ -37,9 +37,22 @@
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand img { width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35); }
     .brand span { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
     .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+    }
+    .lang-switch button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 12px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-switch button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+    }
 
     .hero {
       text-align: center;
@@ -176,137 +189,224 @@
   <div class="container">
     <header>
       <a class="brand" href="#">
-        <img src="logo.png" alt="Tar Pano Yöneticisi logosu" width="42" height="42" />
-        <span>Tar Pano Yöneticisi</span>
+        <img src="logo.png" alt="Tar Pano Yöneticisi" width="42" height="42" />
+        <span data-tr="Tar Pano Yöneticisi" data-en="Tar Clipboard Manager">Tar Pano Yöneticisi</span>
       </a>
       <nav class="nav-links">
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#kullanim">Kullanım</a>
-        <a href="#surum-notlari">v2.1 Notları</a>
+        <a href="#ozellikler" data-tr="Özellikler" data-en="Features">Özellikler</a>
+        <a href="#kullanim" data-tr="Kullanım" data-en="Usage">Kullanım</a>
+        <a href="#surum-notlari" data-tr="v2.2 Notları" data-en="v2.2 Notes">v2.2 Notları</a>
         <a href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-tr" onclick="setLang('tr')">TR</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
       </nav>
     </header>
 
     <section class="hero">
       <img class="hero-logo" src="logo.png" alt="Tar Pano Yöneticisi" width="96" height="96" />
-      <div class="badge">✨ Sürüm 2.1 Yayınlandı · Kurulum Sihirbazı</div>
-      <h1>Tar Pano Yöneticisi</h1>
-      <p>
+      <div class="badge" data-tr="✨ Sürüm 2.2 Yayınlandı · Türkçe / English" data-en="✨ Version 2.2 Released · Turkish / English">✨ Sürüm 2.2 Yayınlandı · Türkçe / English</div>
+      <h1 data-tr="Tar Pano Yöneticisi" data-en="Tar Clipboard Manager">Tar Pano Yöneticisi</h1>
+      <p data-tr="Kopyaladığınız metinleri asla kaybetmeyin. Windows 10 ve 11 için FreeBASIC ve saf Win32 API ile geliştirilmiş, ultra hafif, anlık kalıcı ve çift dilli (TR/EN) sistem tepsisi pano yöneticisi."
+         data-en="Never lose copied text again. An ultra-lightweight, instantly persistent, bilingual (TR/EN) Windows 10 &amp; 11 system tray clipboard manager built with FreeBASIC and pure Win32 API.">
         Kopyaladığınız metinleri asla kaybetmeyin. Windows 10 ve 11 için FreeBASIC ve saf Win32 API ile
-        geliştirilmiş, ultra hafif, anlık kalıcı ve tam Türkçe sistem tepsisi pano yöneticisi.
+        geliştirilmiş, ultra hafif, anlık kalıcı ve çift dilli (TR/EN) sistem tepsisi pano yöneticisi.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.1/TarPanoYoneticisi-Setup-v2.1.exe">
-          ⬇ Setup İndir (v2.1)
+        <a class="btn btn-primary" href="https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.2/TarPanoYoneticisi-Setup-v2.2.exe"
+           data-tr="⬇ Setup İndir (v2.2)" data-en="⬇ Download Setup (v2.2)">
+          ⬇ Setup İndir (v2.2)
         </a>
-        <a class="btn btn-secondary" href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">
+        <a class="btn btn-secondary" href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener"
+           data-tr="Kaynağı GitHub'da Gör" data-en="View Source on GitHub">
           Kaynağı GitHub'da Gör
         </a>
       </div>
-      <div class="meta-note">Windows 10 / 11 · Kurulum Sihirbazı (Türkçe / İngilizce) · Ücretsiz &amp; Açık Kaynak (MIT)</div>
+      <div class="meta-note"
+           data-tr="Windows 10 / 11 · Kurulum Sihirbazı (Türkçe / İngilizce) · Ücretsiz &amp; Açık Kaynak (MIT)"
+           data-en="Windows 10 / 11 · Setup Wizard (Turkish / English) · Free &amp; Open Source (MIT)">
+        Windows 10 / 11 · Kurulum Sihirbazı (Türkçe / İngilizce) · Ücretsiz &amp; Açık Kaynak (MIT)
+      </div>
     </section>
 
     <section class="screenshot-section" id="ekran-goruntusu">
       <div class="shot-card">
         <a href="screenshot-main.png" target="_blank" rel="noopener">
-          <img src="screenshot-main.png" alt="Tar Pano Yöneticisi ana penceresi" loading="lazy" />
+          <img src="screenshot-main.png" alt="Tar Pano Yöneticisi / Tar Clipboard Manager" loading="lazy" />
         </a>
-        <div class="shot-caption">Tar Pano Yöneticisi — İmlecin yanında açılan hızlı pano geçmişi penceresi</div>
+        <div class="shot-caption"
+             data-tr="Tar Pano Yöneticisi — İmlecin yanında açılan hızlı pano geçmişi penceresi"
+             data-en="Tar Clipboard Manager — Quick clipboard history popup near your cursor">
+          Tar Pano Yöneticisi — İmlecin yanında açılan hızlı pano geçmişi penceresi
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title" id="ozellikler">Öne Çıkan Özellikler</h2>
+    <h2 class="section-title" id="ozellikler" data-tr="Öne Çıkan Özellikler" data-en="Key Features">Öne Çıkan Özellikler</h2>
     <section class="grid">
       <article class="card">
         <div class="card-icon">📋</div>
-        <h3>Son 50 Metin &amp; 32 KB</h3>
-        <p>Kopyaladığınız son 50 metni (girdi başına 32 KB'a kadar) düzen içinde saklar, yinelenenleri en üste taşır.</p>
+        <h3 data-tr="Son 50 Metin &amp; 32 KB" data-en="Last 50 Items &amp; 32 KB">Son 50 Metin &amp; 32 KB</h3>
+        <p data-tr="Kopyaladığınız son 50 metni (girdi başına 32 KB'a kadar) düzen içinde saklar, yinelenenleri en üste taşır."
+           data-en="Stores your last 50 copied texts (up to 32 KB each) and moves duplicates to the top.">
+          Kopyaladığınız son 50 metni (girdi başına 32 KB'a kadar) düzen içinde saklar, yinelenenleri en üste taşır.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🌐</div>
+        <h3 data-tr="Anlık TR / EN Dil Desteği" data-en="Instant TR / EN Switching">Anlık TR / EN Dil Desteği</h3>
+        <p data-tr="Pencere içindeki EN/TR düğmesi veya tepsi menüsünden tek tıkla Türkçe ve İngilizce arasında geçiş yapın."
+           data-en="Switch between Turkish and English instantly using the popup button or tray submenu.">
+          Pencere içindeki EN/TR düğmesi veya tepsi menüsünden tek tıkla Türkçe ve İngilizce arasında geçiş yapın.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">⌨️</div>
-        <h3>Win+V / Ctrl+Alt+V</h3>
-        <p>Küresel kısayol ile imlecin yanında anında açılır. Win+V meşgulse otomatik olarak Ctrl+Alt+V'ye geçer.</p>
+        <h3 data-tr="Win+V / Ctrl+Alt+V" data-en="Win+V / Ctrl+Alt+V">Win+V / Ctrl+Alt+V</h3>
+        <p data-tr="Küresel kısayol ile imlecin yanında anında açılır. Win+V meşgulse otomatik olarak Ctrl+Alt+V'ye geçer."
+           data-en="Opens right next to your cursor via global hotkey. Falls back to Ctrl+Alt+V if Win+V is reserved.">
+          Küresel kısayol ile imlecin yanında anında açılır. Win+V meşgulse otomatik olarak Ctrl+Alt+V'ye geçer.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">🛡️</div>
-        <h3>3 Katmanlı Yakalama</h3>
-        <p>Bildirim + 40 ms gecikmeli okuma + sıra numarası denetimi ve 700 ms yoklama ile kopyalama yarışı yaşamaz.</p>
+        <h3 data-tr="3 Katmanlı Yakalama" data-en="3-Layer Capture">3 Katmanlı Yakalama</h3>
+        <p data-tr="Bildirim + 40 ms gecikmeli okuma + sıra numarası denetimi ve 700 ms yoklama ile kopyalama yarışı yaşamaz."
+           data-en="Notification + 40 ms delayed read + sequence check and 700 ms safety poll prevent missed copies.">
+          Bildirim + 40 ms gecikmeli okuma + sıra numarası denetimi ve 700 ms yoklama ile kopyalama yarışı yaşamaz.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">💾</div>
-        <h3>Anlık Kalıcı Kayıt</h3>
-        <p>Her değişiklik anında diske (CBM1 ikili UTF-8) yazılır; ani kapanma veya kesintide bile veri kaybı olmaz.</p>
-      </article>
-      <article class="card">
-        <div class="card-icon">🇹🇷</div>
-        <h3>Tam Türkçe / Unicode</h3>
-        <p>Tüm Türkçe karakterler yakalama, saklama ve geri kopyalama sırasında bozulmadan birebir korunur.</p>
+        <h3 data-tr="Anlık Kalıcı Kayıt" data-en="Instant Persistence">Anlık Kalıcı Kayıt</h3>
+        <p data-tr="Her değişiklik anında diske (CBM1 ikili UTF-8) yazılır; ani kapanma veya kesintide bile veri kaybı olmaz."
+           data-en="Every change is written immediately (CBM1 binary UTF-8), surviving crashes and power cuts.">
+          Her değişiklik anında diske (CBM1 ikili UTF-8) yazılır; ani kapanma veya kesintide bile veri kaybı olmaz.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">⚡</div>
-        <h3>Saf Win32 Performansı</h3>
-        <p>~64 KB çekirdek boyutu ve sıfır üçüncü taraf bağımlılık ile sistem kaynaklarını neredeyse hiç kullanmaz.</p>
+        <h3 data-tr="Saf Win32 Performansı" data-en="Pure Win32 Speed">Saf Win32 Performansı</h3>
+        <p data-tr="~100 KB çekirdek boyutu ve sıfır üçüncü taraf bağımlılık ile sistem kaynaklarını neredeyse hiç kullanmaz."
+           data-en="~100 KB native executable with zero third-party dependencies and minimal memory usage.">
+          ~100 KB çekirdek boyutu ve sıfır üçüncü taraf bağımlılık ile sistem kaynaklarını neredeyse hiç kullanmaz.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">📄</div>
-        <h3>.txt Dışa Aktarma</h3>
-        <p>Önemli pano girdilerini tek tıkla <strong>Kaydet...</strong> düğmesiyle metin dosyası olarak arşivleyin.</p>
+        <h3 data-tr=".txt Dışa Aktarma" data-en="Export to .txt">.txt Dışa Aktarma</h3>
+        <p data-tr="Önemli pano girdilerini tek tıkla Kaydet... düğmesiyle metin dosyası olarak arşivleyin."
+           data-en="Save any important clipboard entry as a plain text file with one click.">
+          Önemli pano girdilerini tek tıkla Kaydet... düğmesiyle metin dosyası olarak arşivleyin.
+        </p>
       </article>
       <article class="card">
         <div class="card-icon">🖥️</div>
-        <h3>DPI &amp; Tek Örnek Uyumu</h3>
-        <p>Per-Monitor V2 DPI desteği, Windows temaları, tek örnek devir teslimi ve Explorer yenileme kurtarması.</p>
+        <h3 data-tr="DPI &amp; Tek Örnek Uyumu" data-en="DPI &amp; Single Instance">DPI &amp; Tek Örnek Uyumu</h3>
+        <p data-tr="Per-Monitor V2 DPI desteği, Windows temaları, tek örnek devir teslimi ve Explorer yenileme kurtarması."
+           data-en="Per-Monitor V2 DPI awareness, Windows visual styles, single-instance handoff, and tray recovery.">
+          Per-Monitor V2 DPI desteği, Windows temaları, tek örnek devir teslimi ve Explorer yenileme kurtarması.
+        </p>
       </article>
     </section>
 
     <section class="panel" id="kullanim">
-      <h2 class="section-title" style="margin-bottom: 10px;">Kullanım ve Kısayollar</h2>
-      <p style="color: var(--muted); font-size: 0.96rem;">
-        Kurulum tamamlandıktan sonra Tar Pano Yöneticisi sessizce sistem tepsisine yerleşir ve kopyaladığınız metinleri toplamaya başlar.
+      <h2 class="section-title" style="margin-bottom: 10px;" data-tr="Kullanım ve Kısayollar" data-en="Usage &amp; Shortcuts">Kullanım ve Kısayollar</h2>
+      <p style="color: var(--muted); font-size: 0.96rem;"
+         data-tr="Kurulum tamamlandıktan sonra uygulama sessizce sistem tepsisine yerleşir ve kopyaladığınız metinleri toplamaya başlar."
+         data-en="After installation, the app sits quietly in your system tray and captures copied text automatically.">
+        Kurulum tamamlandıktan sonra uygulama sessizce sistem tepsisine yerleşir ve kopyaladığınız metinleri toplamaya başlar.
       </p>
       <div class="shortcuts">
         <div class="shortcut-item">
           <kbd>Win + V</kbd> / <kbd>Ctrl + Alt + V</kbd>
-          <p>Pano geçmişi penceresini fare imlecinin yanında açar.</p>
+          <p data-tr="Pano geçmişi penceresini fare imlecinin yanında açar." data-en="Opens the clipboard history popup near your cursor.">
+            Pano geçmişi penceresini fare imlecinin yanında açar.
+          </p>
         </div>
         <div class="shortcut-item">
-          <kbd>Enter</kbd> / Çift Tık
-          <p>Seçili metni panoya kopyalar ve pencereyi otomatik gizler.</p>
+          <kbd>Enter</kbd> / <span data-tr="Çift Tık" data-en="Double-Click">Çift Tık</span>
+          <p data-tr="Seçili metni panoya kopyalar ve pencereyi otomatik gizler." data-en="Copies the selected text back and hides the popup.">
+            Seçili metni panoya kopyalar ve pencereyi otomatik gizler.
+          </p>
         </div>
         <div class="shortcut-item">
           <kbd>Esc</kbd>
-          <p>Pencereyi gizler; program arka planda izlemeye devam eder.</p>
+          <p data-tr="Pencereyi gizler; program arka planda izlemeye devam eder." data-en="Hides the popup while monitoring keeps running.">
+            Pencereyi gizler; program arka planda izlemeye devam eder.
+          </p>
         </div>
         <div class="shortcut-item">
-          <kbd>Tepsi Sağ Tık</kbd>
-          <p>Geçmişi açma, tümünü temizleme ve güvenli çıkış menüsünü gösterir.</p>
+          <kbd data-tr="Tepsi Sağ Tık" data-en="Tray Right-Click">Tepsi Sağ Tık</kbd>
+          <p data-tr="Geçmişi açma, dil seçimi (TR/EN), temizleme ve çıkış menüsü." data-en="Open history, switch language (TR/EN), clear, or exit.">
+            Geçmişi açma, dil seçimi (TR/EN), temizleme ve çıkış menüsü.
+          </p>
         </div>
       </div>
-      <div class="tip">
-        <strong>İpucu:</strong> Windows 10/11'de <code>Win+V</code> yerleşik pano geçmişi tarafından kullanılıyorsa program otomatik olarak
-        <code>Ctrl+Alt+V</code> kısayolunu etkinleştirir. <code>Win+V</code> kullanmak için
-        <em>Ayarlar → Sistem → Pano → "Pano geçmişi"</em> seçeneğini kapatabilirsiniz.
+      <div class="tip"
+           data-tr="İpucu: Windows 10/11'de Win+V yerleşik pano geçmişi tarafından kullanılıyorsa program otomatik olarak Ctrl+Alt+V kısayolunu etkinleştirir. Win+V kullanmak için Ayarlar → Sistem → Pano → &quot;Pano geçmişi&quot; seçeneğini kapatabilirsiniz."
+           data-en="Tip: If Windows 10/11 reserves Win+V for its built-in clipboard history, the app automatically falls back to Ctrl+Alt+V. Disable Windows clipboard history in Settings → System → Clipboard to use Win+V.">
+        İpucu: Windows 10/11'de Win+V yerleşik pano geçmişi tarafından kullanılıyorsa program otomatik olarak Ctrl+Alt+V kısayolunu etkinleştirir.
       </div>
     </section>
 
     <section class="panel" id="surum-notlari">
-      <h2 class="section-title" style="margin-bottom: 8px;">Sürüm 2.1 Yenilikleri</h2>
+      <h2 class="section-title" style="margin-bottom: 8px;" data-tr="Sürüm 2.2 Yenilikleri" data-en="What's New in v2.2">Sürüm 2.2 Yenilikleri</h2>
       <ul class="changelog-list">
-        <li>Uygulama <strong>Tar Pano Yöneticisi</strong> olarak yeniden markalandı ve sürüm bilgisi <code>2.1.0.0</code> yapıldı.</li>
-        <li>Türkçe ve İngilizce destekli <strong>Inno Setup kurulum sihirbazı</strong> eklendi.</li>
-        <li>Windows açılışında otomatik başlatma ve isteğe bağlı masaüstü kısayolu seçenekleri eklendi.</li>
-        <li>Her kullanıcı için izole, sıfırdan başlayan <code>%LOCALAPPDATA%\TarPanoYoneticisi\history.dat</code> depolama yapısı.</li>
-        <li>Yeni modern uygulama ve GitHub simgesi eklendi.</li>
+        <li data-tr="İngilizce / Türkçe anlık dil desteği (pencere içi EN/TR düğmesi ve tepsi menüsü)."
+            data-en="Instant English / Turkish language support (EN/TR popup button and tray menu).">
+          İngilizce / Türkçe anlık dil desteği (pencere içi EN/TR düğmesi ve tepsi menüsü).
+        </li>
+        <li data-tr="Kurulum sihirbazında seçilen dil uygulama ilk açılışında otomatik uygulanır."
+            data-en="The language selected in the setup wizard is automatically applied on first launch.">
+          Kurulum sihirbazında seçilen dil uygulama ilk açılışında otomatik uygulanır.
+        </li>
+        <li data-tr="Üst açıklama satırındaki yüksek DPI kesilme sorunu düzeltildi."
+            data-en="Fixed high-DPI clipping on the second line of the header text.">
+          Üst açıklama satırındaki yüksek DPI kesilme sorunu düzeltildi.
+        </li>
+        <li data-tr="Çift dilli (TR / EN) GitHub README ve web sitesi yayınlandı."
+            data-en="Published bilingual (TR / EN) GitHub README and product website.">
+          Çift dilli (TR / EN) GitHub README ve web sitesi yayınlandı.
+        </li>
       </ul>
     </section>
 
     <footer>
       <p>
-        © 2026 <strong>Harun Güngör</strong> · MIT Lisansı ·
-        <a href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">GitHub Deposu</a> ·
-        <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/tag/v2.1" target="_blank" rel="noopener">Release v2.1</a>
+        © 2026 <strong>Harun Güngör</strong> · <span data-tr="MIT Lisansı" data-en="MIT License">MIT Lisansı</span> ·
+        <a href="https://github.com/harun2/tar-pano-yoneticisi" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/tag/v2.2" target="_blank" rel="noopener">Release v2.2</a>
       </p>
     </footer>
   </div>
+
+  <script>
+    function setLang(lang) {
+      var l = (lang === 'en') ? 'en' : 'tr';
+      document.documentElement.lang = l;
+      try { localStorage.setItem('tpy_lang', l); } catch (e) {}
+      document.getElementById('btn-tr').classList.toggle('active', l === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      var nodes = document.querySelectorAll('[data-tr][data-en]');
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].getAttribute('data-' + l);
+      }
+      document.title = l === 'en'
+        ? 'Tar Clipboard Manager v2.2 — Lightweight Windows 10/11 Clipboard Manager'
+        : 'Tar Pano Yöneticisi v2.2 — Windows 10/11 İçin Hızlı ve Kalıcı Pano Yöneticisi';
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem('tpy_lang'); } catch (e) {}
+      if (saved === 'en' || saved === 'tr') {
+        setLang(saved);
+      } else {
+        var nav = (navigator.language || 'tr').toLowerCase();
+        setLang(nav.indexOf('tr') === 0 ? 'tr' : 'en');
+      }
+    })();
+  </script>
 </body>
 </html>
