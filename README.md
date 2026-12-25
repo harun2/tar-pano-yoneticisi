@@ -1,107 +1,114 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Tar Pano Yöneticisi" width="96" height="96" />
+  <img src="docs/logo.png" alt="Tar Pano Yöneticisi / Tar Clipboard Manager" width="96" height="96" />
 </p>
 
-<h1 align="center">Tar Pano Yöneticisi</h1>
+<h1 align="center">Tar Pano Yöneticisi / Tar Clipboard Manager</h1>
 
 <p align="center">
-  Windows 10/11 için <strong>FreeBASIC + saf Win32 API</strong> ile geliştirilmiş, ~64 KB boyutunda, hızlı ve kalıcı sistem tepsisi pano yöneticisi.
+  Windows 10/11 için <strong>FreeBASIC + saf Win32 API</strong> ile geliştirilmiş, hafif, hızlı ve kalıcı sistem tepsisi pano yöneticisi (TR / EN).<br />
+  Lightweight, fast, and persistent Windows 10/11 system tray clipboard manager built with <strong>FreeBASIC + pure Win32 API</strong> (TR / EN).
 </p>
 
 <p align="center">
-  <img alt="Sürüm" src="https://img.shields.io/badge/Sürüm-v2.1-3b82f6?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v2.2-3b82f6?style=flat-square" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-06b6d4?style=flat-square" />
-  <img alt="Lisans" src="https://img.shields.io/badge/Lisans-MIT-10b981?style=flat-square" />
+  <img alt="Languages" src="https://img.shields.io/badge/Languages-TR%20%7C%20EN-8b5cf6?style=flat-square" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" />
 </p>
 
 <p align="center">
-  <a href="https://harun2.github.io/tar-pano-yoneticisi/"><strong>🌐 Web Sitesi</strong></a> ·
-  <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.1/TarPanoYoneticisi-Setup-v2.1.exe"><strong>⬇ Kurulum Dosyasını İndir (v2.1)</strong></a> ·
-  <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/tag/v2.1"><strong>📋 Sürüm Notları</strong></a>
+  <a href="#-türkçe"><strong>🇹🇷 Türkçe</strong></a> ·
+  <a href="#-english"><strong>🇬🇧 English</strong></a> ·
+  <a href="https://harun2.github.io/tar-pano-yoneticisi/"><strong>🌐 Web Sitesi / Website</strong></a> ·
+  <a href="https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.2/TarPanoYoneticisi-Setup-v2.2.exe"><strong>⬇ Setup İndir / Download (v2.2)</strong></a>
 </p>
 
 ---
 
-## Ekran Görüntüsü
+## Ekran Görüntüsü / Screenshot
 
 <p align="center">
-  <img src="docs/screenshot-main.png" alt="Tar Pano Yöneticisi Ana Pencere" width="640" />
+  <img src="docs/screenshot-main.png" alt="Tar Pano Yöneticisi / Tar Clipboard Manager" width="640" />
 </p>
 
 ---
 
-## Özellikler
+## 🇹🇷 Türkçe
+
+### Özellikler
 
 | Özellik | Açıklama |
 |---|---|
 | **Pano Geçmişi** | Son **50 metin** girdisini (girdi başına maks. **32 KB**) bellekte ve diskte tutar. |
+| **Çift Dil (TR / EN)** | Sağ üstteki **EN / TR** düğmesi veya tepsi menüsündeki **Dil / Language** seçeneğiyle anlık dil değişimi. |
 | **Kayıpsız Yakalama** | `WM_CLIPBOARDUPDATE` + 40 ms gecikmeli okuma + sıra numarası + 700 ms yoklama ile 3 katmanlı yakalama. |
 | **Global Kısayol** | Önce **Win+V** dener; sistem kullanıyorsa otomatik olarak **Ctrl+Alt+V** kısayoluna düşer. |
 | **Hızlı Kopyalama** | İmlecin yanında açılır; satır seçip **Enter** veya çift tıklama ile panoya kopyalar ve gizlenir. |
 | **Anlık Kalıcılık** | Her kopyalama anında `%LOCALAPPDATA%\TarPanoYoneticisi\history.dat` (`CBM1` ikili UTF-8) dosyasına yazılır. |
 | **Dışa Aktarma** | Seçili girdiyi `.txt` dosyası olarak diske kaydetme (`Kaydet...`). |
 | **Tam Türkçe / Unicode** | Türkçe karakterler (`ğ, ü, ş, ı, İ, ö, ç`) yakalama, saklama ve geri kopyalamada birebir korunur. |
-| **Modern Windows Uyumu** | Per-Monitor V2 DPI farkındalığı, `comctl32 v6` temaları, tek örnek devir teslimi ve Explorer yeniden başlatma kurtarma. |
-| **Hafif & Bağımsız** | Üçüncü taraf bağımlılık yok, ~64 KB çekirdek yürütülebilir dosya (`clipmgr.exe`). |
+| **Modern Windows Uyumu** | Per-Monitor V2 DPI farkındalığı, `comctl32 v6` temaları, tek örnek devir teslimi ve Explorer yenileme kurtarma. |
+| **Hafif & Bağımsız** | Üçüncü taraf bağımlılık yok, ~100 KB çekirdek yürütülebilir dosya (`clipmgr.exe`). |
+
+### Kurulum
+
+1. [**TarPanoYoneticisi-Setup-v2.2.exe**](https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.2/TarPanoYoneticisi-Setup-v2.2.exe) dosyasını indirin ve çalıştırın.
+2. Kurulum sihirbazında dilinizi (Türkçe / English) seçin — uygulama ilk açılışta seçtiğiniz dilde başlar.
+3. İsteğe bağlı görevler: **Windows açıldığında otomatik başlat** (varsayılan seçili) ve **Masaüstüne kısayol oluştur**.
+
+> **Sıfır Başlangıç:** Her kullanıcı kendi boş `%LOCALAPPDATA%\TarPanoYoneticisi\history.dat` geçmiş dosyasıyla sıfırdan başlar.
+
+### Kullanım
+
+- **Win+V** (veya **Ctrl+Alt+V**): Pano geçmişi penceresini imlecin yanında açar.
+- **Enter** / çift tık: Seçili metni panoya kopyalar ve pencereyi gizler.
+- **EN / TR** düğmesi veya tepsi sağ tık → **Dil / Language**: Anlık dil değişimi yapar.
+- **Esc** / **Gizle**: Pencereyi gizler, program arka planda izlemeye devam eder.
+
+> **Win+V notu:** Windows 10/11'de Win+V sistemin kendi pano geçmişine ayrılmışsa program otomatik olarak **Ctrl+Alt+V** kullanır. Win+V'yi atamak için *Ayarlar → Sistem → Pano → "Pano geçmişi"* seçeneğini kapatabilirsiniz.
 
 ---
 
-## Kurulum (Önerilen)
+## 🇬🇧 English
 
-1. [**TarPanoYoneticisi-Setup-v2.1.exe**](https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.1/TarPanoYoneticisi-Setup-v2.1.exe) dosyasını indirin ve çalıştırın.
-2. Kurulum sihirbazı (Türkçe / İngilizce) sizi yönlendirecektir:
-   - **Windows açıldığında otomatik başlat** (varsayılan seçili)
-   - **Masaüstüne kısayol oluştur** (isteğe bağlı)
-3. Kurulum sonrası program sistem tepsisinde çalışmaya başlar.
+### Features
 
-> **Sıfır Başlangıç:** Her kullanıcı kurulumdan sonra kendi boş `%LOCALAPPDATA%\TarPanoYoneticisi\history.dat` geçmiş dosyasıyla sıfırdan başlar.
+| Feature | Description |
+|---|---|
+| **Clipboard History** | Keeps the last **50 text** items (up to **32 KB** each) in memory and on disk. |
+| **Bilingual UI (TR / EN)** | Switch instantly between Turkish and English via the **EN / TR** button or tray **Dil / Language** submenu. |
+| **Reliable Capture** | 3-layer capture: `WM_CLIPBOARDUPDATE` + 40 ms delayed read + sequence number check + 700 ms safety poll. |
+| **Global Hotkey** | Tries **Win+V** first; automatically falls back to **Ctrl+Alt+V** if Windows reserves Win+V. |
+| **Quick Copy** | Pops up near the cursor; press **Enter** or double-click to copy back and hide immediately. |
+| **Instant Persistence** | Every copy is saved immediately to `%LOCALAPPDATA%\TarPanoYoneticisi\history.dat` (`CBM1` binary UTF-8). |
+| **Export to `.txt`** | Save any selected entry to a text file with the **Save...** button. |
+| **Full Unicode Support** | Preserves Turkish and international Unicode characters end-to-end. |
+| **Modern Windows Support** | Per-Monitor V2 DPI awareness, `comctl32 v6` visual styles, single-instance handoff, and Explorer restart recovery. |
+| **Tiny & Standalone** | Zero third-party dependencies, ~100 KB native Win32 executable (`clipmgr.exe`). |
+
+### Installation
+
+1. Download and run [**TarPanoYoneticisi-Setup-v2.2.exe**](https://github.com/harun2/tar-pano-yoneticisi/releases/download/v2.2/TarPanoYoneticisi-Setup-v2.2.exe).
+2. Choose **English** or **Turkish** in the setup wizard — the app automatically launches in your selected language.
+3. Optional tasks: **Start automatically when Windows starts** (enabled by default) and **Create a desktop shortcut**.
+
+### Usage
+
+- **Win+V** (or **Ctrl+Alt+V**): Opens the clipboard history popup near your cursor.
+- **Enter** / double-click: Copies the selected item back to the clipboard and hides the popup.
+- **TR / EN** button or tray right-click → **Dil / Language**: Switches the UI language immediately and saves it to the Registry.
+- **Esc** / **Hide**: Hides the popup while monitoring continues in the background.
 
 ---
 
-## Kullanım
+## Kaynaktan Derleme ve Testler / Build & Tests
 
-1. Herhangi bir uygulamada metin kopyalayın (`Ctrl+C`) → geçmişe otomatik eklenir.
-2. **Win+V** (veya **Ctrl+Alt+V**) tuşlarına basın → pencere imlecin yanında açılır.
-3. Bir satır seçip **Enter** tuşuna basın veya çift tıklayın → metin panoya konur ve pencere gizlenir.
-4. **Düğmeler:** `Kopyala` (Enter), `Sil`, `Kaydet...` (`.txt`), `Temizle` (onaylı), `Gizle` (Esc).
-5. **Sistem Tepsisi:** Sol tık pencereyi açar; sağ tık menüsünden geçmişi açabilir, temizleyebilir veya çıkış yapabilirsiniz.
-
-### Win+V Hakkında Not
-
-Windows 10/11'de **Win+V** varsayılan olarak Windows Pano Geçmişi tarafından ayrılmış olabilir. Bu durumda program otomatik olarak **Ctrl+Alt+V** kısayolunu etkinleştirir ve etkin kısayolu pencere başlığında ile tepsi ipucunda gösterir. Win+V'yi bu programla kullanmak için **Ayarlar → Sistem → Pano → "Pano geçmişi"** seçeneğini kapatabilirsiniz.
-
----
-
-## Teknik Mimari ve Proje Yapısı
-
-```
-tar-pano-yoneticisi/
-├── build.bat                  # FreeBASIC derleme betiği (release / debug)
-├── installer.iss              # Inno Setup 7 kurulum betiği
-├── src/
-│   ├── fbwin32.bi / .bas      # Win32 yardımcıları (UTF-8 ↔ UTF-16)
-│   ├── cliphist.bi / .bas     # Geçmiş modeli ve CBM1 kalıcı depolama
-│   ├── clipboard.bi / .bas    # Pano okuma/yazma (CF_UNICODETEXT + CF_TEXT yedeği)
-│   ├── tray.bi / .bas         # Sistem tepsisi simgesi (Shell_NotifyIconW)
-│   ├── app.bi / .bas          # Pencere, kısayol, pano izleyici, arayüz ve menü
-│   ├── app_ids.bi             # Kontrol ve menü kimlikleri
-│   └── main.bas               # Giriş noktası (WinMain) ve tek örnek denetimi
-├── res/                       # Kaynak dosyaları (app.rc, app.manifest, app.ico, resource.h)
-├── docs/                      # GitHub Pages web sitesi ve logo
-├── tools/make_icon.ps1        # İkon üretim aracı
-└── test/                      # Otomatik kabul, kalıcılık, sınır ve taşınabilirlik testleri
-```
-
-## Kaynaktan Derleme ve Testler
-
-**Gereksinimler:** FreeBASIC 1.10.x (`fbc.exe`), Inno Setup 7 (kurulum paketi için).
+**Requirements:** FreeBASIC 1.10.x (`fbc.exe`), Inno Setup 7 (for the installer).
 
 ```bat
-build.bat            :: optimize edilmiş release (bin\clipmgr.exe)
-build.bat debug      :: -O 0 -g -exx hata ayıklama derlemesi
+build.bat            :: release build (bin\clipmgr.exe)
+build.bat debug      :: debug build (-O 0 -g -exx)
 ```
-
-**Otomatik testler:**
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File test\run_tests.ps1
@@ -110,10 +117,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\check_limits.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File test\check_standalone.ps1
 ```
 
----
+## Lisans / License
 
-## Lisans
+MIT License — See [LICENSE](LICENSE).
 
-Bu proje **MIT Lisansı** ile lisanslanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
-
-**Geliştirici:** Harun Güngör — © 2026
+**Geliştirici / Developer:** Harun Güngör — © 2026
